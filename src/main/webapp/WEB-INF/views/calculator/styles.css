@@ -1,0 +1,12 @@
+:root {
+    --color-green: #37af65;
+}
+.submit-button {
+    width: 20%;
+    padding: 0.2rem;
+    background: var(--color-green);
+    color: inherit;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
