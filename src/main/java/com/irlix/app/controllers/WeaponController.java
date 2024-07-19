@@ -1,5 +1,6 @@
 package com.irlix.app.controllers;
 
+import com.irlix.app.models.Weapon;
 import com.irlix.app.services.WeaponCatalog;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -14,26 +15,35 @@ import org.springframework.web.bind.annotation.*;
  * @project : MyWepApp
  * Класс WeaponController
  */
+//@AllArgsConstructor
 @Controller
 //@RequestMapping("/catalog")
 public class WeaponController {
 
+    @Autowired
     private final WeaponCatalog weaponService;
 
-    @Autowired
     public WeaponController(WeaponCatalog weaponService) {
         this.weaponService = weaponService;
     }
 
+
     @GetMapping("/weapons") // получить все записи каталога
     public String weapons(Model model) {
         model.addAttribute("weapons", weaponService.getAllWeapons());
+        //model.addAttribute("weapon", new Weapon("qw", "qw", 0));
         return "weapons/index";
     }
 
     @PostMapping("/weapons") // создать новую запись в каталоге
-    public String createWeapon(Model model) {
-        return null;
+    public String createWeapon(@RequestParam(value = "name" ) String name,
+                               @RequestParam(value = "type" ) String type,
+                              @RequestParam(value = "sizeOfAutoLoading" ) int sizeOfAutoLoading, Model model) {
+    //public String createWeapon(Weapon weapon){
+
+        weaponService.addWeapon(new Weapon(name, type, sizeOfAutoLoading));
+        //model.addAttribute("weapons", weaponService.getAllWeapons());
+        return "redirect:/weapons";
     }
 
     @GetMapping("/weapons/{name}") // получение одной записи из каталога по имени

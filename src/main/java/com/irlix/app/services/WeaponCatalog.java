@@ -16,13 +16,13 @@ import java.util.List;
  */
 @Service // Создание сервиса для работы с каталогом оружия
 public class WeaponCatalog {
-    private List<Weapon> weapons; // Каталог оружия
+    private final List<Weapon> weapons = new ArrayList<>(); // Каталог оружия
 
     /**
      * Конструктор класса
      */
     public void WeaponController() {
-        this.weapons = new ArrayList<>(); // Создаём динамический список оружия
+        //this.weapons = new ArrayList<>();
     }
 
     /**
@@ -30,8 +30,11 @@ public class WeaponCatalog {
      * @param weapon объект оружия
      */
     public void addWeapon(Weapon weapon) {
-        weapons.add(weapon);
-        weapons.get(weapons.indexOf(weapon)).setId(weapons.indexOf(weapon));
+        if (weapon != null){
+            weapons.add(weapon);
+        }
+
+        //weapons.get(weapons.indexOf(weapon)).setId(weapons.indexOf(weapon));
     }
 
     /**

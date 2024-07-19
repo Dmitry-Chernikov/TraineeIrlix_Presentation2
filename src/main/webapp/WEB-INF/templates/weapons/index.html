@@ -28,14 +28,14 @@
             <a th:href="@{/weapons}" class="waves-effect waves-light btn"><i class="material-icons left">cloud</i>Refresh table page</a>
             <!--a href="http://localhost:8080/swagger-ui/" class="waves-effect waves-light btn"><i class="material-icons left">cloud</i>Swagger API</a-->
         </p>
-        <tr th:each="weapon: ${weapons}">
-            <td th:text="${weapon.id}"/>
+        <tr th:each="weapon, iterStat : ${weapons}">
+            <td th:text="${iterStat.index}"/>
             <td th:text="${weapon.name}"/>
             <td th:text="${weapon.type}"/>
             <td th:text="${weapon.sizeOfAutoLoading}"/>
 
-            <td><a th:href="@{weapons/{id}(id=${weapon.id})}">Edit</a></td>
-            <td><a th:href="@{weapons/{id}(id=${weapons.id})}">Delete</a></td>
+            <td><a th:href="@{weapons/{id}(id=iterStat.index)}">Edit</a></td>
+            <td><a th:href="@{weapons/{id}(id=iterStat.index)}">Delete</a></td>
         </tr>
     </hr>
 
