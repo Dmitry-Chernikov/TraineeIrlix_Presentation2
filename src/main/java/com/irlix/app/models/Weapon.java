@@ -1,5 +1,8 @@
 package com.irlix.app.models;
 
+import lombok.Getter;
+import lombok.Setter;
+
 /**
  * Create by dmitry on 19.07.2024
  *
@@ -8,7 +11,10 @@ package com.irlix.app.models;
  * @project : MyWepApp
  * Класс Weapon описывает характеристики оружия
  */
+@Setter
+@Getter
 public class Weapon {
+    private int id; // идентификатор оружия
     private String name; // название оружия
     private String type; // тип оружия
     private int sizeOfAutoLoading; // размер магазина автомата заряжания
@@ -19,27 +25,4 @@ public class Weapon {
         this.sizeOfAutoLoading = sizeOfAutoLoading;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
-    }
-
-    public int getSizeOfAutoLoading() {
-        return sizeOfAutoLoading;
-    }
-
-    public void setSizeOfAutoLoading(int sizeOfAutoLoading) {
-        this.sizeOfAutoLoading = sizeOfAutoLoading;
-    }
 }
