@@ -13,16 +13,16 @@ import lombok.Setter;
  * Класс Weapon описывает характеристики оружия
  */
 @NoArgsConstructor
-//@Data
 @Getter
 @Setter
 public class Weapon {
-    //private int id; // идентификатор оружия
+    private int id; // идентификатор оружия
     private String name; // название оружия
     private String type; // тип оружия
     private int sizeOfAutoLoading; // размер магазина автомата заряжания
 
-    public Weapon(String name, String type, Integer sizeOfAutoLoading) {
+    public Weapon(int id, String name, String type, Integer sizeOfAutoLoading) {
+        this.id = id;
         this.name = name;
         this.type = type;
         this.sizeOfAutoLoading = sizeOfAutoLoading;

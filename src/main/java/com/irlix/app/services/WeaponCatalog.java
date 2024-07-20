@@ -33,8 +33,7 @@ public class WeaponCatalog {
         if (weapon != null){
             weapons.add(weapon);
         }
-
-        //weapons.get(weapons.indexOf(weapon)).setId(weapons.indexOf(weapon));
+        weapons.get(weapons.indexOf(weapon)).setId(weapons.indexOf(weapon));
     }
 
     /**
@@ -50,19 +49,15 @@ public class WeaponCatalog {
      * @param id удаляемого оружия
      */
     public void removeWeaponId(int id) {
-        weapons.remove(id);
+        weapons.removeIf(weapon -> weapon.getId() == id);
     }
 
     /**
      * Удаление оружия из каталога
      * @param name имя удаляемого оружия
      */
-    public void removeWeapon(String name) {
-        for (Weapon weapon : weapons) {
-            if (weapon.getName().equals(name)) {
-                weapons.remove(weapon);
-            }
-        }
+    public void removeWeaponName(String name) {
+        weapons.removeIf(weapon -> weapon.getName().equals(name));
     }
 
     /**
@@ -108,7 +103,7 @@ public class WeaponCatalog {
      * @param oldWeapon оружие которое надо изменить
      * @param newWeapon новое оружие
      */
-    public void updateWeaponName(Weapon oldWeapon, Weapon newWeapon) {
+    public void updateWeapon(Weapon oldWeapon, Weapon newWeapon) {
         int index = weapons.indexOf(oldWeapon);
         if (index != -1) {
             weapons.set(index, newWeapon);

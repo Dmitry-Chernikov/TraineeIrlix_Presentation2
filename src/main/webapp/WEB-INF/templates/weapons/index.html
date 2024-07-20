@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<!--html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"-->
-<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta http-equiv="Content-Type" content="text/html" charset="UTF-8">
     <!--Import Google Icon Font-->
@@ -16,29 +15,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Catalog Weapons</title>
 </head>
-<body>
 
-<!--div th:each="weapon : ${weapons}">
-    <a href="@{/weapons/{id}(id=${${weapons}.indexOf(weapon)}) }"  th:text="${weapon.getName()}">
-        Weapon
-    </a>
-</div-->
+<body>
+    <h3>Table all weapons</h3>
+    <table class="highlight">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Weapon brand</th>
+                <th>Type of weapons</th>
+                <th>Store size</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="weapon, iterStat : ${weapons}">
+                <td th:text="${iterStat.index} + 1"></td>
+                <td th:text="${weapon.name}"></td>
+                <td th:text="${weapon.type}"></td>
+                <td th:text="${weapon.sizeOfAutoLoading}"></td>
+
+                <td>
+                    <form th:method="GET" th:action="@{weapons/get-id/{id}(id=${iterStat.index})}">
+                        <input type="submit" th:name="id" value="Edit" class="waves-effect waves-light btn"/>
+                    </form>
+                </td>
+                <td>
+                    <form th:method="DELETE" th:action="@{weapons/del-id/{id}(id=${iterStat.index})}">
+                        <input type="submit" th:name="id" value="Delete" class="btn waves-effect waves-light red lighten-2"/>
+                    </form>
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
     <hr>
         <p> <a th:href="@{weapons/new}" class="waves-effect waves-light btn">Add new weapon in list weapons</a>
             <a th:href="@{/weapons}" class="waves-effect waves-light btn"><i class="material-icons left">cloud</i>Refresh table page</a>
-            <!--a href="http://localhost:8080/swagger-ui/" class="waves-effect waves-light btn"><i class="material-icons left">cloud</i>Swagger API</a-->
         </p>
-        <tr th:each="weapon, iterStat : ${weapons}">
-            <td th:text="${iterStat.index}"/>
-            <td th:text="${weapon.name}"/>
-            <td th:text="${weapon.type}"/>
-            <td th:text="${weapon.sizeOfAutoLoading}"/>
-
-            <td><a th:href="@{weapons/{id}(id=iterStat.index)}">Edit</a></td>
-            <td><a th:href="@{weapons/{id}(id=iterStat.index)}">Delete</a></td>
-        </tr>
-    </hr>
-
 
 </body>
 </html>

@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<!--html lang="en" xmlns:th="http://www.w3.org/1999/xhtml"-->
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta http-equiv="Content-Type" content="text/html" charset="UTF-8">
     <!--Import Google Icon Font-->
@@ -18,20 +17,16 @@
     <title>Add new weapon in list weapons</title>
 </head>
 <body>
-    <form th:method="post" th:action="@{/weapons}">
+    <form th:method="post" th:action="@{/weapons}" th:object="${weapon}">
 
-        <p>Name weapon: <input type="text" name="name" id="name" placeholder="Name weapon"></p>
-        <p>Type weapon: <input type="text" name="type" id="type" placeholder="Type weapon"></p>
-        <p>Auto loading weapon: <input type="number" name="sizeOfAutoLoading" id="sizeOfAutoLoading" placeholder="Auto loading"></p>
+        <label>Name weapon:<input type="text" th:field="*{name}" placeholder="Name weapon"></label>
+        <label>Type weapon:<input type="text" th:field="*{type}" placeholder="Type weapon"></label>
+        <label>Auto loading weapon:<input type="number" th:field="*{sizeOfAutoLoading}" placeholder="Auto loading"></label>
 
-        <!--
-        <p>Name weapon: <input type="text" th:field="*{name}" placeholder="Name weapon"></p>
-        <p>Type weapon: <input type="text" th:field="*{type}" placeholder="Type weapon"></p>
-        <p>Auto loading weapon: <input type="number" th:field="*{sizeOfAutoLoading}" placeholder="Auto loading"></p>
-        -->
+        <hr>
         <p> <input type="submit" value="Add new weapon" class="btn btn-primary green">
             <input type="reset" value="Reset" class="btn waves-effect waves-light red lighten-2"/>
-            <a href="/weapons" class="waves-effect waves-light btn">Back page</a>
+            <a th:href="@{/weapons}" class="waves-effect waves-light btn">Back page</a>
         </p>
 
     </form>
