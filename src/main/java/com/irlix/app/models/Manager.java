@@ -21,5 +21,5 @@ import java.util.List;
 @NoArgsConstructor
 @Data
 public class Manager extends Employee{
-   private final List<Integer> idWorkers = new ArrayList<>();
+   private final List<Integer> idWorkers = new ArrayList<>(); // список id работников
 }

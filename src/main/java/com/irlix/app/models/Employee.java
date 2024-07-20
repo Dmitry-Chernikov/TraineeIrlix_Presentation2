@@ -16,9 +16,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Data
 public class Employee {
-    private int id;
-    private String name;
-    private String surname;
-    private byte age;
-    private byte experience;
+    private int id; // Идентификатор сотрудника
+    private String name; // Имя сотрудника
+    private String surname; // Фамилия сотрудника
+    private byte age; // Возраст сотрудника
+    private byte experience; // Уровень опыта сотрудника
 }

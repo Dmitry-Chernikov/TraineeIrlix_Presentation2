@@ -12,10 +12,10 @@ import java.util.List;
  * @author : Dmitry Chernikov
  * @date : 20.07.2024
  * @project : MyWepApp
- * Класс ManagerServices
+ * Класс ManagersServices
  */
 @Service
-public class ManagerServices {
+public class ManagersServices {
     private final List<Manager> managers = new ArrayList<>();
 
     public void createManagers (Manager manager){

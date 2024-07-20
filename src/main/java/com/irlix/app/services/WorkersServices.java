@@ -12,10 +12,10 @@ import java.util.List;
  * @author : Dmitry Chernikov
  * @date : 20.07.2024
  * @project : MyWepApp
- * Класс WorkerServices
+ * Класс WorkersServices
  */
 @Service
-public class WorkerServices {
+public class WorkersServices {
     private final List<Worker> workers = new ArrayList<>();
 
     public void createWorker (Worker worker) {

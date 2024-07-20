@@ -18,6 +18,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Data
 public class Worker extends Employee {
-    private String specialization;
-    private int idManager;
+    private String specialization; // специализация рабочего
+    private int idManager; // id управляющего
 }
