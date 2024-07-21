@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta http-equiv="Content-Type" content="text/html" charset="UTF-8">
+    <!--Import Google Icon Font-->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <!--Import materialize.css-->
+    <link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"  media="screen,projection"/>
+
+    <!--JavaScript at end of body for optimized loading-->
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+    <!--Let browser know website is optimized for mobile-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <title>Employees List</title>
+</head>
+<body>
+<h1>Список сотрудников</h1>
+<hr>
+<p>
+    <a th:href="@{/employees/create/worker}" class="waves-effect waves-light btn">Добавить нового рабочего</a>
+    <a th:href="@{/employees/create/manager}" class="waves-effect waves-light btn">Добавить нового менеджера</a>
+    <a th:href="@{/employees}" class="waves-effect waves-light btn"><i class="material-icons left">cloud</i>Обновить таблицу</a>
+</p>
+<h2>Таблица менеджеров</h2>
+<hr>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Имя</th>
+        <th>Фамилия</th>
+        <th>Возраст</th>
+        <th>Стаж работы</th>
+        <th>Подчинённые</th>
+        <!-- Дополнительные колонки для Worker и Manager могут быть добавлены здесь -->
+    </tr>
+
+    <tr th:each="manager, iterStat : ${managers}">
+        <td th:text="${manager.id}"></td>
+        <td th:text="${manager.name}"></td>
+        <td th:text="${manager.surname}"></td>
+        <td th:text="${manager.age}"></td>
+        <td th:text="${manager.experience}"></td>
+        <td th:text="${manager.getIdWorkers}"></td>
+        <td>
+            <form th:method="GET" th:action="@{/employees/get-id/{id}(id=${iterStat.index})/{class}(class=${managers.getClass.getSimpleName})}">
+                <input type="submit" th:name="id" value="Edit" class="waves-effect waves-light btn"/>
+            </form>
+        </td>
+        <td>
+            <form th:method="DELETE" th:action="@{employees/del-id/{id}(id=${iterStat.index})/{class}(class=${managers.getClass.getSimpleName})}">
+                <input type="submit" th:name="id" value="Delete" class="btn waves-effect waves-light red lighten-2"/>
+            </form>
+        </td>
+        <!-- Дополнительные поля для Worker и Manager могут быть добавлены здесь -->
+    </tr>
+</table>
+<h2>Таблица рабочих</h2>
+<hr>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Имя</th>
+        <th>Фамилия</th>
+        <th>Возраст</th>
+        <th>Стаж работы</th>
+        <th>Специальность</th>
+        <th>Начальник</th>
+        <!-- Дополнительные колонки для Worker и Manager могут быть добавлены здесь -->
+    </tr>
+    <tr th:each="worker, iterStat : ${workers}">
+        <td th:text="${worker.id}"></td>
+        <td th:text="${worker.name}"></td>
+        <td th:text="${worker.surname}"></td>
+        <td th:text="${worker.age}"></td>
+        <td th:text="${worker.experience}"></td>
+        <td th:text="${worker.specialization}"></td>
+        <td th:text="${worker.idManager}"></td>
+        <td>
+            <form th:method="GET" th:action="@{employees/get-id/{id}(id=${iterStat.index})/{class}(class=${workers.getClass.getSimpleName})}">
+                <input type="submit" th:name="id" value="Edit" class="waves-effect waves-light btn"/>
+            </form>
+        </td>
+        <td>
+            <form th:method="DELETE" th:action="@{employees/del-id/{id}(id=${iterStat.index})/{class}(class=${workers.getClass.getSimpleName})}">
+                <input type="submit" th:name="id" value="Delete" class="btn waves-effect waves-light red lighten-2"/>
+            </form>
+        </td>
+    </tr>
+
+</table>
+<hr>
+</body>
+</html>

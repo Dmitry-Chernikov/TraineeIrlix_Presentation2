@@ -1,8 +1,8 @@
 package com.irlix.app.models;
 
 import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,9 +15,29 @@ import java.util.List;
  * @project : MyWepApp
  * Класс Manager
  */
-@EqualsAndHashCode(callSuper = true)
 @AllArgsConstructor
-@Data
+@Getter
+@Setter
 public class Manager extends Employee{
    private final List<Integer> idWorkers = new ArrayList<>(); // список id работников
+
+   private void addIdWorker(int id) {
+      idWorkers.add(id);
+   }
+   public void removeIdWorker(int id) {
+      idWorkers.remove(id);
+   }
+
+   public void removeIdAllWorkers() {
+      idWorkers.clear();
+   }
+
+   public void setIdWorkers(List<Integer> idWorkers) {
+      this.idWorkers.clear();
+      this.idWorkers.addAll(idWorkers);
+   }
+
+   public List<Integer> getIdAllWorkers() {
+      return idWorkers;
+   }
 }

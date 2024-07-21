@@ -45,4 +45,14 @@ public class WorkersServices {
         return this.workers;
     }
 
+    public List<Worker> searchWorkersIdManager (int idManager) {
+        List<Worker> workers = new ArrayList<>();
+        for (Worker worker : this.workers) {
+            if (worker.getIdManager() == idManager) {
+                workers.add(worker);
+            }
+        }
+        return workers;
+    }
+
 }

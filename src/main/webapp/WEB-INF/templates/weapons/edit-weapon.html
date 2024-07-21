@@ -21,7 +21,7 @@
 
         <label for="name">Name weapon:<input id="name" type="text" th:field="*{name}" placeholder="Name weapon"></label>
         <label for="type">Type weapon:<input id="type" type="text" th:field="*{type}" placeholder="Type weapon"></label>
-        <label for="sizeOfAutoLoading">Auto loading weapon:<input id="sizeOfAutoLoading" th:field="*{sizeOfAutoLoading}" placeholder="Auto loading"></label>
+        <label for="sizeOfAutoLoading">Auto loading weapon:<input type="number" id="sizeOfAutoLoading" th:field="*{sizeOfAutoLoading}" placeholder="Auto loading"></label>
 
         <hr>
         <p> <input type="submit" value="Update weapon" class="btn btn-primary green">
