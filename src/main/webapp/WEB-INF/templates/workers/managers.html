@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Managers</title>
+</head>
+<body>
+<h1>Managers</h1>
+<table>
+  <tr th:each="manager : ${managers}">
+    <td th:text="${manager.firstName}"></td>
+    <td th:text="${manager.lastName}"></td>
+    <td th:text="${manager.age}"></td>
+    <td th:text="${manager.experience}"></td>
+    <td>
+      <form th:action="@{'/managers/' + ${manager.id} + '/addWorker'}" method="post">
+        <input type="text" name="firstName" placeholder="Employee First Name">
+        <input type="text" name="lastName" placeholder="Employee Last Name">
+        <input type="number" name="age" placeholder="Employee Age">
+        <input type="number" name="experience" placeholder="Employee Experience">
+        <input type="text" name="specialization" placeholder="Employee Specialization">
+        <button type="submit">Add Employee</button>
+      </form>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

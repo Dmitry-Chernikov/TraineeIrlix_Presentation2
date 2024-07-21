@@ -49,6 +49,7 @@ public class ManagersServices {
         if (idWorker >= 0 && idWorker < managers.get(idManager).getIdWorkers().size()) {
             this.managers.get(idManager).getIdWorkers().add(idWorker);
         }
+
     }
 
     public void removeIdWorker (int idWorker, int idManager){
