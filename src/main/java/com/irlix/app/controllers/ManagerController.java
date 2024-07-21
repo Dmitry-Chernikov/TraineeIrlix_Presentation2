@@ -29,7 +29,7 @@ public class ManagerController {
     @GetMapping("/managers")
     public String getAllManagers(Model model) {
         model.addAttribute("managers", managersServices.readAllManagers());
-        return "managers";
+        return "employees/managers";
     }
 
     @PostMapping("/managers")

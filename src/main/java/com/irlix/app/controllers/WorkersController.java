@@ -27,7 +27,7 @@ public class WorkersController {
     @GetMapping("/workers")
     public String getAllEmployees(Model model) {
         model.addAttribute("employees", workersServices.readAllWorkers());
-        return "workers";
+        return "employees/workers";
     }
 
     @PostMapping("/workers")
