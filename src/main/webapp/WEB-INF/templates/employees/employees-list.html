@@ -1,7 +1,9 @@
 <!DOCTYPE html>
+
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="ru">
+
 <head>
-    <meta http-equiv="Content-Type" content="text/html" charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <!--Import Google Icon Font-->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
@@ -17,6 +19,7 @@
     <title>Employees List</title>
 </head>
 <body>
+<hr>
 <h1>Список сотрудников</h1>
 <hr>
 <p>
@@ -26,14 +29,13 @@
 </p>
 <h2>Таблица менеджеров</h2>
 <hr>
-<table th:border="1">
+<table th:border="1" id="table1">
     <tr>
         <th>ID</th>
         <th>Имя</th>
         <th>Фамилия</th>
         <th>Возраст</th>
         <th>Стаж работы</th>
-        <th>Подчинённые</th>
         <th>Список подчинённых</th>
     </tr>
 
@@ -43,15 +45,12 @@
         <td th:text="${manager.surname}"></td>
         <td th:text="${manager.age}"></td>
         <td th:text="${manager.experience}"></td>
-        <td th:text="${manager.idWorkers}"></td>
         <td>
-            <!--table>
-                <tbody>
-                    <tr th:each="worker, iterStat: ${manager.idWorkers}">
-                        <td th:text="${workers.readWorker(worker).name}">Рабочие</td>
-                    </tr>
-                </tbody>
-            </table-->
+            <table id="table2">
+                <tr th:each="id: ${manager.idWorkers}" >
+                    <td th:text="${workers.get(id).name +' '+ workers.get(id).surname}">Рабочие</td>
+                </tr>
+            </table>
         </td>
         <td>
             <form th:method="GET" th:action="@{/employees/get-id/{id}(id=${iterStat.index})/{class}(class=${managers.getClass.getSimpleName})}">
@@ -59,7 +58,7 @@
             </form>
         </td>
         <td>
-            <form th:method="DELETE" th:action="@{employees/del-id/{id}(id=${iterStat.index})/{class}(class=${managers.getClass.getSimpleName})}">
+            <form th:method="DELETE" th:action="@{/employees/del-id/{id}(id=${iterStat.index})/{class}(class=${managers.getClass.getSimpleName})}">
                 <input type="submit" th:name="id" value="Delete" class="btn waves-effect waves-light red lighten-2"/>
             </form>
         </td>
@@ -67,7 +66,7 @@
 </table>
 <h2>Таблица рабочих</h2>
 <hr>
-<table th:border="1">
+<table th:border="1" id="table3">
     <tr>
         <th>ID</th>
         <th>Имя</th>
@@ -86,12 +85,12 @@
         <td th:text="${worker.specialization}"></td>
         <td th:text="${worker.idManager}"></td>
         <td>
-            <form th:method="GET" th:action="@{employees/get-id/{id}(id=${iterStat.index})/{class}(class=${workers.getClass.getSimpleName})}">
+            <form th:method="GET" th:action="@{/employees/get-id/{id}(id=${iterStat.index})/{class}(class=${workers.getClass.getSimpleName})}">
                 <input type="submit" th:name="id" value="Edit" class="waves-effect waves-light btn"/>
             </form>
         </td>
         <td>
-            <form th:method="DELETE" th:action="@{employees/del-id/{id}(id=${iterStat.index})/{class}(class=${workers.getClass.getSimpleName})}">
+            <form th:method="DELETE" th:action="@{/employees/del-id/{id}(id=${iterStat.index})/{class}(class=${workers.getClass.getSimpleName})}">
                 <input type="submit" th:name="id" value="Delete" class="btn waves-effect waves-light red lighten-2"/>
             </form>
         </td>

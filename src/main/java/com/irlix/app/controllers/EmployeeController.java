@@ -30,8 +30,8 @@ public class EmployeeController {
 
     @GetMapping()
     public String getAllEmployees(Model model) {
-        model.addAttribute("managers", managerServices.readAllManagers());
         model.addAttribute("workers", workerServices.readAllWorkers());
+        model.addAttribute("managers", managerServices.readAllManagers());
         return "employees/employees-list";
     }
 
