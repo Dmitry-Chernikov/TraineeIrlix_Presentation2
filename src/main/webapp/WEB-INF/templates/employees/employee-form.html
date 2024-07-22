@@ -21,7 +21,7 @@
 
     <form th:method="post" th:action="@{/employees/create/{class}(class=${employee.getClass.getSimpleName})}" th:object="${employee}">
 
-        <label for="name">Имя:<input type="text" id="name" th:field="*{name}" placeholder="имя"></label>
+        <label for="name">Имя:<input type="text" id="name" th:field="*{name}" placeholder="имя" autofocus></label>
 
         <label for="surname">Фамилия:<input type="text" id="surname" th:field="*{surname}" placeholder="фамилия"></label>
 
@@ -35,14 +35,14 @@
 
         <label th:if="${employee instanceof T(com.irlix.app.models.Worker)}" for="idManager">Начальник
             <select id="idManager" class="browser-default" th:field="*{idManager}">
-                <option th:each="manager : ${managers}" th:value="${manager.getId()}" th:text="${manager.getName()}" th:selected="${idManager == manager.getId()}">Имена начальников</option>
+                <option th:each="manager : ${managers}" th:value="${manager.getId()}" th:text="${manager.getName() +' '+ manager.getSurname()}" th:selected="${idManager == manager.getId()}">Имена начальников</option>
             </select>
         </label>
 
         <!--label th:if="${employee instanceof T(com.irlix.app.models.Manager)}" for="idWorkers">Подчинённые:<input type="text" id="idWorkers" th:field="*{idWorkers}" placeholder="подчинённые"></label-->
 
         <label th:if="${employee instanceof T(com.irlix.app.models.Manager)}" for="idWorkers">Рабочие
-            <select id="idWorkers" class="browser-default" th:field="*{idWorkers}">
+            <select id="idWorkers" class="browser-default" th:field="*{idWorkers}" size="10" disabled>
                 <option th:each="worker : ${workers}" th:value="${worker.getId()}" th:text="${worker.getName()}" th:selected="${idWorkers == worker}">Имена рабочих</option>
             </select>
         </label>

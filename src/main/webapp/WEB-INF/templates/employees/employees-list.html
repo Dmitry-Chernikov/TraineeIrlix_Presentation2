@@ -26,7 +26,7 @@
 </p>
 <h2>Таблица менеджеров</h2>
 <hr>
-<table border="1">
+<table th:border="1">
     <tr>
         <th>ID</th>
         <th>Имя</th>
@@ -34,7 +34,7 @@
         <th>Возраст</th>
         <th>Стаж работы</th>
         <th>Подчинённые</th>
-        <!-- Дополнительные колонки для Worker и Manager могут быть добавлены здесь -->
+        <th>Список подчинённых</th>
     </tr>
 
     <tr th:each="manager, iterStat : ${managers}">
@@ -43,7 +43,16 @@
         <td th:text="${manager.surname}"></td>
         <td th:text="${manager.age}"></td>
         <td th:text="${manager.experience}"></td>
-        <td th:text="${manager.getIdWorkers}"></td>
+        <td th:text="${manager.idWorkers}"></td>
+        <td>
+            <!--table>
+                <tbody>
+                    <tr th:each="worker, iterStat: ${manager.idWorkers}">
+                        <td th:text="${workers.readWorker(worker).name}">Рабочие</td>
+                    </tr>
+                </tbody>
+            </table-->
+        </td>
         <td>
             <form th:method="GET" th:action="@{/employees/get-id/{id}(id=${iterStat.index})/{class}(class=${managers.getClass.getSimpleName})}">
                 <input type="submit" th:name="id" value="Edit" class="waves-effect waves-light btn"/>
@@ -54,12 +63,11 @@
                 <input type="submit" th:name="id" value="Delete" class="btn waves-effect waves-light red lighten-2"/>
             </form>
         </td>
-        <!-- Дополнительные поля для Worker и Manager могут быть добавлены здесь -->
     </tr>
 </table>
 <h2>Таблица рабочих</h2>
 <hr>
-<table border="1">
+<table th:border="1">
     <tr>
         <th>ID</th>
         <th>Имя</th>
@@ -68,7 +76,6 @@
         <th>Стаж работы</th>
         <th>Специальность</th>
         <th>Начальник</th>
-        <!-- Дополнительные колонки для Worker и Manager могут быть добавлены здесь -->
     </tr>
     <tr th:each="worker, iterStat : ${workers}">
         <td th:text="${worker.id}"></td>

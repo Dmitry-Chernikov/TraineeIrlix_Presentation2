@@ -50,6 +50,7 @@ public class EmployeeController {
     @PostMapping("/create/Worker")
     public String createEmployeeWorker(@ModelAttribute("employee") Worker worker) {
         workerServices.createWorker(worker);
+        managerServices.addIdWorker(worker.getId(), worker.getIdManager());
         return "redirect:/employees";
     }
 
@@ -59,5 +60,4 @@ public class EmployeeController {
         return "redirect:/employees";
     }
 
-    // Добавьте методы для редактирования и удаления сотрудников
 }

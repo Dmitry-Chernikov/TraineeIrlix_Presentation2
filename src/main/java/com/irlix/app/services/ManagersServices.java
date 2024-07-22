@@ -46,8 +46,8 @@ public class ManagersServices {
     }
 
     public void addIdWorker (int idWorker , int idManager){
-        if (idWorker >= 0 && idWorker < managers.get(idManager).getIdWorkers().size()) {
-            this.managers.get(idManager).getIdWorkers().add(idWorker);
+        if (idManager >= 0 && idManager < this.managers.size()) {
+            (this.managers.get(idManager)).addIdWorker(idWorker);
         }
 
     }

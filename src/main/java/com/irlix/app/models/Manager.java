@@ -21,9 +21,14 @@ import java.util.List;
 public class Manager extends Employee{
    private final List<Integer> idWorkers = new ArrayList<>(); // список id работников
 
-   private void addIdWorker(int id) {
+   public void addIdWorker(int id) {
       idWorkers.add(id);
    }
+
+   public int getIdWorker(int id) {
+       return idWorkers.get(id);
+   }
+
    public void removeIdWorker(int id) {
       idWorkers.remove(id);
    }
