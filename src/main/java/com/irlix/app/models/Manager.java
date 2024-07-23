@@ -1,7 +1,7 @@
 package com.irlix.app.models;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.ArrayList;
@@ -15,7 +15,8 @@ import java.util.List;
  * @project : MyWepApp
  * Класс Manager
  */
-@AllArgsConstructor
+//@AllArgsConstructor
+@NoArgsConstructor
 @Getter
 @Setter
 public class Manager extends Employee{
@@ -23,6 +24,10 @@ public class Manager extends Employee{
 
    public void addIdWorker(int id) {
       idWorkers.add(id);
+   }
+
+   public void setIdWorkers(int id, int idWorker) {
+      idWorkers.set(id, idWorker);
    }
 
    public int getIdWorker(int id) {

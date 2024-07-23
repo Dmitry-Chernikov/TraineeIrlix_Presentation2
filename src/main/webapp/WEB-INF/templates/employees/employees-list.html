@@ -27,7 +27,7 @@
     <a th:href="@{/employees/create/manager}" class="waves-effect waves-light btn">Добавить нового менеджера</a>
     <a th:href="@{/employees}" class="waves-effect waves-light btn"><i class="material-icons left">cloud</i>Обновить таблицу</a>
 </p>
-<h2>Таблица менеджеров</h2>
+<h3>Таблица менеджеров</h3>
 <hr>
 <table th:border="1" id="table1">
     <tr>
@@ -39,7 +39,7 @@
         <th>Список подчинённых</th>
     </tr>
 
-    <tr th:each="manager, iterStat : ${managers}">
+    <tr th:each="manager : ${managers.readAllManagers()}">
         <td th:text="${manager.id}"></td>
         <td th:text="${manager.name}"></td>
         <td th:text="${manager.surname}"></td>
@@ -48,23 +48,24 @@
         <td>
             <table id="table2">
                 <tr th:each="id: ${manager.idWorkers}" >
-                    <td th:text="${workers.get(id).name +' '+ workers.get(id).surname}">Рабочие</td>
+                    <!--/*@thymesVar id="getName" type=""*/-->
+                    <td th:text="${workers.readWorker(id).name +' '+ workers.readWorker(id).surname}">Рабочие</td>
                 </tr>
             </table>
         </td>
         <td>
-            <form th:method="GET" th:action="@{/employees/get-id/{id}(id=${iterStat.index})/{class}(class=${managers.getClass.getSimpleName})}">
-                <input type="submit" th:name="id" value="Edit" class="waves-effect waves-light btn"/>
+            <form th:method="get" th:action="@{/employees/get-id/Manager/{id}(id=${manager.id})}">
+                <input type="submit" th:name="id" value="Edit M" class="waves-effect waves-light btn"/>
             </form>
         </td>
         <td>
-            <form th:method="DELETE" th:action="@{/employees/del-id/{id}(id=${iterStat.index})/{class}(class=${managers.getClass.getSimpleName})}">
+            <form th:method="delete" th:action="@{/employees/del-id/Manager/{id}(id=${manager.id})}">
                 <input type="submit" th:name="id" value="Delete" class="btn waves-effect waves-light red lighten-2"/>
             </form>
         </td>
     </tr>
 </table>
-<h2>Таблица рабочих</h2>
+<h3>Таблица рабочих</h3>
 <hr>
 <table th:border="1" id="table3">
     <tr>
@@ -76,21 +77,21 @@
         <th>Специальность</th>
         <th>Начальник</th>
     </tr>
-    <tr th:each="worker, iterStat : ${workers}">
+    <tr th:each="worker : ${workers.readAllWorkers()}">
         <td th:text="${worker.id}"></td>
         <td th:text="${worker.name}"></td>
         <td th:text="${worker.surname}"></td>
         <td th:text="${worker.age}"></td>
         <td th:text="${worker.experience}"></td>
         <td th:text="${worker.specialization}"></td>
-        <td th:text="${worker.idManager}"></td>
+        <td th:text="${managers.readManager(worker.idManager).name +' '+  managers.readManager(worker.idManager).surname}"></td>
         <td>
-            <form th:method="GET" th:action="@{/employees/get-id/{id}(id=${iterStat.index})/{class}(class=${workers.getClass.getSimpleName})}">
-                <input type="submit" th:name="id" value="Edit" class="waves-effect waves-light btn"/>
+            <form th:method="get" th:action="@{/employees/get-id/Worker/{id}(id=${worker.id})}">
+                <input type="submit" th:name="id" value="Edit W" class="waves-effect waves-light btn"/>
             </form>
         </td>
         <td>
-            <form th:method="DELETE" th:action="@{/employees/del-id/{id}(id=${iterStat.index})/{class}(class=${workers.getClass.getSimpleName})}">
+            <form th:method="delete" th:action="@{/employees/del-id/Worker/{id}(id=${worker.id})}">
                 <input type="submit" th:name="id" value="Delete" class="btn waves-effect waves-light red lighten-2"/>
             </form>
         </td>

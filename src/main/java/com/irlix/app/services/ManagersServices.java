@@ -20,24 +20,33 @@ public class ManagersServices {
 
     public void createManagers (Manager manager){
         if(manager != null){
-            this.managers.add(manager);
+            managers.add(manager);
             managers.get(managers.indexOf(manager)).setId(managers.indexOf(manager));
         }
     }
 
-    public Manager readManager (int id){
-        return this.managers.get(id);
+    public Manager readManager (int idManager){
+        for (Manager manager: managers) {
+            if (manager.getId() == idManager){
+                return managers.get(managers.indexOf(manager));
+            }
+        }
+        return null;
     }
 
-    public void updateManager (int id, Manager manager){
-        if (manager != null && id >= 0 && id < managers.size()){
-            this.managers.set(id, manager);
+    public void updateManager (int idManager, Manager managerNew){
+        for (Manager manager: managers) {
+            if (manager.getId() == idManager){
+                managers.set(managers.indexOf(manager), managerNew);
+            }
         }
     }
 
-    public void deleteManager (int id){
-        if (id >= 0 && id < managers.size()) {
-            this.managers.remove(id);
+    public void deleteManager (int idManager){
+        for (Manager manager: managers) {
+            if (manager.getId() == idManager){
+                managers.remove(managers.indexOf(manager));
+            }
         }
     }
 
@@ -46,19 +55,32 @@ public class ManagersServices {
     }
 
     public void addIdWorker (int idWorker , int idManager){
-        if (idManager >= 0 && idManager < this.managers.size()) {
-            (this.managers.get(idManager)).addIdWorker(idWorker);
+        for (Manager manager: managers) {
+            if (manager.getId() == idManager){
+                managers.get(managers.indexOf(manager)).addIdWorker(idWorker);
+            }
         }
 
+    }
+
+    public void updateIdWorker (int idWorker, int idManager){
+        removeIdWorker(idWorker, idManager);
+        addIdWorker(idWorker, idManager);
     }
 
     public void removeIdWorker (int idWorker, int idManager){
-        if (idWorker >= 0 && idWorker < managers.get(idManager).getIdWorkers().size()) {
-            this.managers.get(idManager).getIdWorkers().remove(idWorker);
+        for (Manager manager : managers) {
+            if (manager.getId() == idManager) {
+                for ( Integer workerID : managers.get(managers.indexOf(manager)).getIdWorkers() ) {
+                    if(workerID == idWorker){
+                        managers.get(managers.indexOf(manager)).getIdWorkers().remove( managers.get(managers.indexOf(manager)).getIdWorkers().indexOf(workerID) );
+                    }
+                }
+            }
         }
     }
 
-    public List<Integer> readIdWorkers (int idManager){
+    public List<Integer> readListIdWorkers (int idManager){
         return this.managers.get(idManager).getIdWorkers();
     }
 }

@@ -20,24 +20,33 @@ public class WorkersServices {
 
     public void createWorker (Worker worker) {
         if (worker != null){
-            this.workers.add(worker);
+            workers.add(worker);
             workers.get(workers.indexOf(worker)).setId(workers.indexOf(worker));
         }
     }
 
-    public Worker readWorker (int id) {
-        return this.workers.get(id);
+    public Worker readWorker (int idWorker) {
+        for (Worker worker : workers) {
+            if (worker.getId() == idWorker) {
+                return worker;
+            }
+        }
+        return null;
     }
 
-    public void updateWorker (int id, Worker worker) {
-        if (worker != null && id >= 0 && id < workers.size()){
-            workers.set(id, worker);
+    public void updateWorker (int idWorker, Worker workerNew) {
+        for (Worker worker: workers) {
+            if (worker.getId() == idWorker){
+                workers.set(workers.indexOf(worker), workerNew);
+            }
         }
     }
 
-    public void deleteWorker (int id) {
-        if (id >= 0 && id < workers.size()) {
-            workers.remove(id);
+    public void deleteWorker (int idWorker) {
+        for (Worker worker: workers) {
+            if (worker.getId() == idWorker){
+                workers.remove(workers.indexOf(worker));
+            }
         }
     }
 
@@ -45,14 +54,14 @@ public class WorkersServices {
         return this.workers;
     }
 
-    public List<Worker> searchWorkersIdManager (int idManager) {
-        List<Worker> workers = new ArrayList<>();
-        for (Worker worker : this.workers) {
+    public List<Worker> getWorkerListIdManager (int idManager) {
+        List<Worker> workersOut = new ArrayList<>();
+        for (Worker worker : workers) {
             if (worker.getIdManager() == idManager) {
-                workers.add(worker);
+                workersOut.add(worker);
             }
         }
-        return workers;
+        return workersOut;
     }
 
 }

@@ -11,7 +11,6 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.thymeleaf.spring6.SpringTemplateEngine;
 import org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver;
 import org.thymeleaf.spring6.view.ThymeleafViewResolver;
-import org.thymeleaf.templatemode.TemplateMode;
 
 /**
  * Create by dmitry on 16.07.2024
@@ -21,7 +20,7 @@ import org.thymeleaf.templatemode.TemplateMode;
  * @project : MyWepApp
  * Класс SpringConfig
  */
-
+//@EnableSpringDataWebSupport
 @AllArgsConstructor
 @Configuration
 @EnableWebMvc
@@ -35,8 +34,10 @@ public class SpringConfig implements WebMvcConfigurer {
         SpringResourceTemplateResolver templateResolver = new SpringResourceTemplateResolver();
         templateResolver.setApplicationContext(applicationContext);
         templateResolver.setPrefix("/WEB-INF/templates/");
-        templateResolver.setTemplateMode(TemplateMode.HTML);
+        templateResolver.setTemplateMode("HTML5");//
+        //templateResolver.setTemplateMode(TemplateMode.HTML);
         templateResolver.setSuffix(".html");
+        templateResolver.setCacheable(false);//
         templateResolver.setCharacterEncoding("UTF-8");
         return templateResolver;
     }

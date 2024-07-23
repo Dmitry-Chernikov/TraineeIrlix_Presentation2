@@ -7,10 +7,7 @@ import com.irlix.app.services.WorkersServices;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * Create by dmitry on 21.07.2024
@@ -30,11 +27,11 @@ public class EmployeeController {
 
     @GetMapping()
     public String getAllEmployees(Model model) {
-        model.addAttribute("workers", workerServices.readAllWorkers());
-        model.addAttribute("managers", managerServices.readAllManagers());
+        model.addAttribute("workers", workerServices);
+        model.addAttribute("managers", managerServices);
         return "employees/employees-list";
     }
-
+///////////////
     @GetMapping("/create/worker")
     public String showCreateFormWorker(@ModelAttribute("employee") Worker worker, Model model) {
         model.addAttribute("managers", managerServices.readAllManagers());
@@ -57,6 +54,46 @@ public class EmployeeController {
     @PostMapping("/create/Manager")
     public String createEmployeeManager(@ModelAttribute("employee") Manager manager) {
         managerServices.createManagers(manager);
+        return "redirect:/employees";
+    }
+///////////////
+
+    @GetMapping("/get-id/Worker/{id}")
+    public String showEditFormWorker(@PathVariable("id") int id, Model model){
+        model.addAttribute("employee", workerServices.readWorker(id));
+        model.addAttribute("managers", managerServices.readAllManagers());
+        return "employees/employee-form-edit";
+    }
+
+    @GetMapping("/get-id/Manager/{id}")
+    public String showEditFormManager(@PathVariable("id") int id, Model model){
+        model.addAttribute("employee", managerServices.readManager(id));
+        return "employees/employee-form-edit";
+    }
+
+    @PatchMapping("/edit/Worker")
+    public String editEmployeeWorker(@ModelAttribute("employee") Worker worker) {
+        workerServices.updateWorker(worker.getId(), worker);
+        managerServices.updateIdWorker(worker.getId(), worker.getIdManager());
+        return "redirect:/employees";
+    }
+
+    @PatchMapping("/edit/Manager")
+    public String editEmployeeManager(@ModelAttribute("employee") Manager manager) {
+        managerServices.updateManager(manager.getId(), manager);
+        return "redirect:/employees";
+    }
+///////////////
+    @DeleteMapping("/del-id/Manager/{id}")
+    public String deleteEmployeeManager(@PathVariable("id") int id){
+        managerServices.deleteManager(id);
+        return "redirect:/employees";
+    }
+
+    @DeleteMapping("/del-id/Worker/{id}")
+    public String deleteEmployeeWorker(@PathVariable("id") int id) {
+        managerServices.removeIdWorker(id, workerServices.readWorker(id).getIdManager());
+        workerServices.deleteWorker(id);
         return "redirect:/employees";
     }
 

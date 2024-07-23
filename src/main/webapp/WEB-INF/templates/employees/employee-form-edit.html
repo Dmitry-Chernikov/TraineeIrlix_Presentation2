@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta http-equiv="Content-Type" content="text/html" charset="UTF-8">
+    <!--Import Google Icon Font-->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <!--Import materialize.css-->
+    <link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"  media="screen,projection"/>
+
+    <!--JavaScript at end of body for optimized loading-->
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+    <!--Let browser know website is optimized for mobile-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <title>Employee Form Edit</title>
+</head>
+<body>
+    <h1>Форма редактирования сотрудника</h1>
+
+    <form th:method="patch" th:action="@{/employees/edit/{class}(class=${employee.getClass.getSimpleName})}" th:object="${employee}">
+
+        <label for="name">Имя:<input type="text" id="name" th:field="*{name}" placeholder="имя" autofocus></label>
+
+        <label for="surname">Фамилия:<input type="text" id="surname" th:field="*{surname}" placeholder="фамилия"></label>
+
+        <label for="age">Возраст:<input type="text" id="age" th:field="*{age}" placeholder="возраст"></label>
+
+        <label for="experience">Стаж:<input type="text" id="experience" th:field="*{experience}" placeholder="стаж"></label>
+
+        <label th:if="${employee instanceof T(com.irlix.app.models.Worker)}" for="specialization">Специальность:<input type="text" id="specialization" th:field="*{specialization}" placeholder="специальность"></label>
+
+        <!--label th:if="${employee instanceof T(com.irlix.app.models.Worker)}" for="idManager">Начальник:<input type="text" id="idManager" th:field="*{idManager}" placeholder="начальник"></1--label-->
+
+        <label th:if="${employee instanceof T(com.irlix.app.models.Worker)}" for="idManager">Начальник
+            <select id="idManager" class="browser-default" th:field="*{idManager}">
+                <option th:each="manager : ${managers}" th:value="${manager.getId()}" th:text="${manager.getName() +' '+ manager.getSurname()}" th:selected="${idManager == manager.getId()}">Имена начальников</option>
+            </select>
+        </label>
+
+        <hr>
+        <p>
+            <input type="submit" value="Обновить" class="btn btn-primary green"/>
+            <input type="reset" value="Сбросить форму" class="btn waves-effect waves-light red lighten-2"/>
+            <a th:href="@{/employees}" class="waves-effect waves-light btn">Отмена</a>
+        </p>
+    </form>
+
+</body>
+</html>
