@@ -34,6 +34,9 @@ public class EmployeeController {
 ///////////////
     @GetMapping("/create/worker")
     public String showCreateFormWorker(@ModelAttribute("employee") Worker worker, Model model) {
+        if (managerServices.readAllManagers().size() == 0){
+            return "redirect:/employees/create/manager";
+        }
         model.addAttribute("managers", managerServices.readAllManagers());
         return "employees/employee-form";
     }
@@ -87,6 +90,7 @@ public class EmployeeController {
     @DeleteMapping("/del-id/Manager/{id}")
     public String deleteEmployeeManager(@PathVariable("id") int id){
         managerServices.deleteManager(id);
+        workerServices.searchWorkersRemoveIdManager(id);
         return "redirect:/employees";
     }
 

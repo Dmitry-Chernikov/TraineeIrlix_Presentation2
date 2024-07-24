@@ -23,7 +23,7 @@
 <h1>Список сотрудников</h1>
 <hr>
 <p>
-    <a th:href="@{/employees/create/worker}" class="waves-effect waves-light btn">Добавить нового рабочего</a>
+    <a th:unless="${#lists.isEmpty(managers.readAllManagers())}"  th:href="@{/employees/create/worker}" class="waves-effect waves-light btn">Добавить нового рабочего</a>
     <a th:href="@{/employees/create/manager}" class="waves-effect waves-light btn">Добавить нового менеджера</a>
     <a th:href="@{/employees}" class="waves-effect waves-light btn"><i class="material-icons left">cloud</i>Обновить таблицу</a>
 </p>

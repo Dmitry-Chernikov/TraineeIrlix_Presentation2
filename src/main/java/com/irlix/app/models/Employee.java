@@ -32,8 +32,8 @@ public class Employee {
    private String surname; // Фамилия сотрудника
 
     @Min(value = 0, message = "Введите возраст больше 0")
-    private byte age; // Возраст сотрудника
+    private int age; // Возраст сотрудника
 
     @NotEmpty(message = "Введите уровень опыта в компании")
-    private byte experience; // Уровень опыта сотрудника
+    private int experience; // Уровень опыта сотрудника
 }

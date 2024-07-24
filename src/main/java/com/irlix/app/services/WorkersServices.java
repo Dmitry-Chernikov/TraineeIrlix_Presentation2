@@ -4,6 +4,7 @@ import com.irlix.app.models.Worker;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -43,9 +44,11 @@ public class WorkersServices {
     }
 
     public void deleteWorker (int idWorker) {
-        for (Worker worker: workers) {
+        Iterator<Worker> iterator = workers.iterator();
+        while (iterator.hasNext()){
+            Worker worker = iterator.next();
             if (worker.getId() == idWorker){
-                workers.remove(workers.indexOf(worker));
+                iterator.remove();
             }
         }
     }
@@ -62,6 +65,14 @@ public class WorkersServices {
             }
         }
         return workersOut;
+    }
+
+    public void searchWorkersRemoveIdManager (int idManager) {
+        for (Worker worker : this.workers) {
+            if (worker.getIdManager() == idManager) {
+                worker.setIdManager(-1);
+            }
+        }
     }
 
 }

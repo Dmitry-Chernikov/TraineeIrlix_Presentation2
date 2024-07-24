@@ -17,7 +17,8 @@
     <title>Employee Form Create</title>
 </head>
 <body>
-    <h1>Форма заполнения сотрудника</h1>
+    <h1 th:if="${employee instanceof T(com.irlix.app.models.Manager)}" >Форма заполнения менеджера</h1>
+    <h1 th:if="${employee instanceof T(com.irlix.app.models.Worker)}" >Форма заполнения сотрудника</h1>
 
     <form th:method="post" th:action="@{/employees/create/{class}(class=${employee.getClass.getSimpleName})}" th:object="${employee}">
 
