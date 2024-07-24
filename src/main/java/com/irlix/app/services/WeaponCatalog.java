@@ -1,6 +1,7 @@
 package com.irlix.app.services;
 
 import com.irlix.app.models.Weapon;
+import lombok.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -19,29 +20,12 @@ public class WeaponCatalog {
     private final List<Weapon> weapons = new ArrayList<>(); // Каталог оружия
 
     /**
-     * Конструктор класса
-     */
-    public void WeaponController() {
-        //this.weapons = new ArrayList<>();
-    }
-
-    /**
      * Добавление оружия в каталог
      * @param weapon объект оружия
      */
-    public void addWeapon(Weapon weapon) {
-        if (weapon != null){
-            weapons.add(weapon);
-        }
+    public void addWeapon(@NonNull Weapon weapon) {
+        weapons.add(weapon);
         weapons.get(weapons.indexOf(weapon)).setId(weapons.indexOf(weapon));
-    }
-
-    /**
-     * Удаление оружия из каталога
-     * @param weapon удаляемое оружие
-     */
-    public void removeWeapon(Weapon weapon) {
-        weapons.remove(weapon);
     }
 
     /**
@@ -96,18 +80,6 @@ public class WeaponCatalog {
             return;
         }
         weapons.set(id, newWeapon); // Обновляем оружие
-    }
-
-    /**
-     * Изменение оружия в каталоге
-     * @param oldWeapon оружие которое надо изменить
-     * @param newWeapon новое оружие
-     */
-    public void updateWeapon(Weapon oldWeapon, Weapon newWeapon) {
-        int index = weapons.indexOf(oldWeapon);
-        if (index != -1) {
-            weapons.set(index, newWeapon);
-        }
     }
 
     /**

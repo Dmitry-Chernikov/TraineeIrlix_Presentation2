@@ -2,7 +2,7 @@ package com.irlix.app.controllers;
 
 import com.irlix.app.models.Weapon;
 import com.irlix.app.services.WeaponCatalog;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -15,17 +15,12 @@ import org.springframework.web.bind.annotation.*;
  * @project : MyWepApp
  * Класс WeaponController
  */
-//@AllArgsConstructor
+@AllArgsConstructor
 @Controller
 @RequestMapping("/weapons")
 public class WeaponController {
 
-    @Autowired
     private final WeaponCatalog weaponService;
-
-    public WeaponController(WeaponCatalog weaponService) {
-        this.weaponService = weaponService;
-    }
 
     @GetMapping() // получить все записи каталога
     public String weapons(Model model) {
